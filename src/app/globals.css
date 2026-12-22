@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, input { font: inherit; }
+:where(a, button, input):focus-visible { outline: 3px solid var(--primary-light); outline-offset: 3px; }
+.skip-link { position: absolute; top: -5rem; left: 1rem; z-index: 10; padding: .75rem 1rem; color: var(--on-dark); background: var(--surface-dark); }
+.skip-link:focus-visible { top: 1rem; }
+.hero { min-height: min(820px, 100svh); background: var(--hero-bg); color: var(--on-dark); }
+.eyebrow { color: var(--primary-light); font-size: .875rem; font-weight: 650; letter-spacing: .08em; }
+.hero h1 { max-width: 12ch; font-size: clamp(2.4rem, 4.3vw, 4.5rem); font-weight: 680; line-height: 1.09; letter-spacing: -.035em; }
+.hero p { max-width: 35rem; color: var(--on-dark-muted); }
+.visual-placeholder { display: grid; min-height: 320px; place-content: center; border: 1px solid var(--line-dark); border-radius: var(--radius-card); background: radial-gradient(ellipse at 45% 48%, #22354b 0%, var(--hero-bg) 70%); color: var(--on-dark-muted); text-align: center; }
+.disclosure { border-top: 1px solid var(--line-dark); color: var(--on-dark-muted); font-size: .875rem; }
+@media (max-width: 767px) { .hero { min-height: 0; } .visual-placeholder { min-height: 260px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

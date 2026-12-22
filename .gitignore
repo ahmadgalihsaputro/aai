@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+public/assets/
+test-results/
+playwright-report/
+coverage/
+.superpowers/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+*.log
+assets/private/

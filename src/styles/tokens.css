@@ -1,0 +1,16 @@
+:root {
+  --hero-bg: #0b111b;
+  --surface-dark: #152030;
+  --bg: #f5f7fa;
+  --surface: #fff;
+  --text: #111b2a;
+  --text-muted: #526076;
+  --on-dark: #f4f7fb;
+  --on-dark-muted: #b5c2d3;
+  --primary: #2459dc;
+  --primary-light: #82b5ff;
+  --line: #d6dde6;
+  --line-dark: #31445b;
+  --radius-control: 10px;
+  --radius-card: 16px;
+}
