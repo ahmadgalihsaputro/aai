@@ -14,7 +14,8 @@ export default function Home() {
           <span className="text-sm text-[var(--on-dark-muted)]">Prototipe internal</span>
         </div>
       </header>
-      <main id="home" className="hero">
+      <main>
+      <section id="home" className="hero">
         <div className="mx-auto grid max-w-[1320px] gap-10 px-5 pb-16 pt-12 md:grid-cols-[.8fr_1.2fr] md:items-center md:px-12 md:pt-20">
           <div>
             <span className="eyebrow">AUTO BODY PARTS</span>
@@ -30,10 +31,11 @@ export default function Home() {
         <div className="disclosure mx-auto max-w-[1320px] px-5 py-5 md:px-12">
           Prototipe untuk evaluasi internal; bukan situs resmi atau visualisasi produk OEM terverifikasi.
         </div>
-      </main>
+      </section>
       <VehicleShowcase parts={demoParts} bindings={manifest.parts.map(({ id, nodeNames, offset }) => ({
         id, nodeNames, offset: offset as [number, number, number],
       }))} posterUrl={manifest.posterUrl} />
+      </main>
       <footer className="site-footer">
         <p>Auto Aska Indonesia · Prototipe internal untuk evaluasi.</p>
         <p>{catalog.description}</p>

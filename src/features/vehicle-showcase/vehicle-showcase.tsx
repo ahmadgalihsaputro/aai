@@ -7,6 +7,7 @@ import { useVehicleMotion } from './motion-controller';
 import { ExploreControls } from './explore-controls';
 import { PartList } from './part-list';
 import { PartDetail } from './part-detail';
+import { ViewerFallback } from './viewer-fallback';
 import type { PartBinding, PartMeta } from './types';
 
 const VehicleCanvas = dynamic(() => import('./vehicle-canvas'), { ssr: false });
@@ -25,6 +26,11 @@ export function VehicleShowcase({ parts, bindings, posterUrl }: {
     media.addEventListener('change', sync);
     return () => media.removeEventListener('change', sync);
   }, []);
+  useEffect(() => {
+    if (state.status !== 'loading') return;
+    const timeout = window.setTimeout(() => dispatch({ type: 'ASSET_ERROR' }), 12000);
+    return () => window.clearTimeout(timeout);
+  }, [state.status, state.viewRevision]);
   const selected = parts.find(({ id }) => id === state.selectedPartId);
   return <section id="explore" className="showcase" aria-label="Eksplorasi kendaraan">
     <div className="showcase-head">
@@ -35,14 +41,17 @@ export function VehicleShowcase({ parts, bindings, posterUrl }: {
       <div className="showcase-visual">
         <div className="canvas-frame">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="vehicle-poster" src={posterUrl} width={1280} height={800}
-            alt="Ilustrasi MPV konseptual utuh" hidden={state.status === 'ready'} />
-          {state.status !== 'fallback' && <VehicleCanvas
+          <img className="vehicle-poster" src={state.status === 'fallback' && state.progress > 0
+            ? '/assets/vehicle/exploded.webp' : posterUrl} width={1280} height={800}
+            alt={`Ilustrasi MPV konseptual ${state.progress > 0 ? 'terurai' : 'utuh'}`}
+            hidden={state.status === 'ready'} />
+          {state.status !== 'fallback' && <ViewerFallback
+            onError={() => dispatch({ type: 'ASSET_ERROR' })}><VehicleCanvas
             parts={bindings} progress={state.progress} selected={state.selectedPartId}
             viewRevision={state.viewRevision} onSelect={(id) => dispatch({ type: 'SELECT_PART', id })}
             onExplore={() => dispatch({ type: 'EXPLORE' })}
             onReady={() => dispatch({ type: 'ASSET_READY' })}
-            onError={() => dispatch({ type: 'ASSET_ERROR' })} />}
+            onError={() => dispatch({ type: 'ASSET_ERROR' })} /></ViewerFallback>}
           <span className="canvas-label">Ilustrasi MPV · bukan model OEM</span>
         </div>
         <p role="status" className="load-status">
@@ -51,7 +60,7 @@ export function VehicleShowcase({ parts, bindings, posterUrl }: {
         </p>
         {state.status === 'fallback' && <button type="button" className="button-secondary"
           onClick={() => dispatch({ type: 'RETRY' })}>Coba lagi tampilan 3D</button>}
-        <ExploreControls state={state} dispatch={dispatch} />
+        {state.status === 'ready' && <ExploreControls state={state} dispatch={dispatch} />}
       </div>
       <PartList parts={parts} selected={state.selectedPartId} dispatch={dispatch} />
       <PartDetail part={selected} />
