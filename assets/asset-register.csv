@@ -1,16 +1,16 @@
 asset_id,local_path,subject,source_page,creator,license_or_permission,verification,asset_status,notes
 logo,brand/aai_logo.png,Autoaska logo,provided by Galih,Galih,user-provided for local prototype; public rights unverified,publicly-listed,ready,Original PNG transparent; source preserved; optimized runtime copy only
 xpander-model,models/xpander-2020-high.glb,Mitsubishi Xpander 2020,https://sketchfab.com/3d-models/mitsubishi-xpander-2020-b74c5df4815b45afbf550330ba10ff5b,ymp889,Listing CC BY 4.0; model file download returned HTTP 401,illustrative,candidate,No model included; mesh and OEM rights not inspected; 206185 faces and 7298128-byte GLB listing
-proxy-model,models/manifest.json,Original illustrative MPV,,project agent,original geometry for local prototype,illustrative,pending,No external model; procedural six-group proxy planned for Gate 1
-body,vehicle/body.webp,Vehicle body poster,,project agent,render original or licensed model,illustrative,pending,Render same model as viewer
-body-mobile,vehicle/body-mobile.webp,Mobile vehicle body poster,,project agent,render original or licensed model,illustrative,pending,Mobile optimized
-exploded,vehicle/exploded.webp,Exploded poster,,project agent,render original or licensed model,illustrative,pending,Use same scene
-front-panel,components/front-panel.webp,Front body structure,https://www.aska.co.jp/product/,,reference only; verify media rights,illustrative,pending,Cowl Assy potential reference
-side-left,components/side-left.webp,Left side body structure,https://www.aska.co.jp/saiyo/carparts/,,reference only; verify media rights,illustrative,pending,Center Pillar potential reference
-side-right,components/side-right.webp,Right side body structure,https://www.aska.co.jp/saiyo/carparts/,,reference only; verify media rights,illustrative,pending,Center Pillar potential reference
-roof-panel,components/roof-panel.webp,Roof Panel,https://www.aska.co.jp/business-automotive/,,reference only; verify media rights,illustrative,pending,Generate if no eligible image
-rear-panel,components/rear-panel.webp,Rear body structure,https://www.aska.co.jp/product/,,reference only; verify media rights,illustrative,pending,Lower Back potential reference
-floor-assy,components/floor-assy.webp,Floor / underbody,https://www.aska.co.jp/product/,,reference only; verify media rights,illustrative,pending,Frame Sub Assy potential reference
+proxy-model,models/manifest.json,Original illustrative MPV,,project agent,original geometry for local prototype,illustrative,ready,Procedural six-group geometry; no third-party model
+body,vehicle/body.webp,Vehicle body poster,,project agent,local browser screenshot of original proxy scene,illustrative,ready,Rendered with scripts/render-proxy.mjs
+body-mobile,vehicle/body-mobile.webp,Mobile vehicle body poster,,project agent,local browser screenshot of original proxy scene,illustrative,ready,Rendered with scripts/render-proxy.mjs
+exploded,vehicle/exploded.webp,Exploded poster,,project agent,local browser screenshot of original proxy scene,illustrative,ready,Rendered with scripts/render-proxy.mjs
+front-panel,components/front-panel.webp,Front body structure,,project agent,local render of original proxy scene; reference names are not product claims,illustrative,ready,Highlighted group from same viewer
+side-left,components/side-left.webp,Left side body structure,,project agent,local render of original proxy scene; reference names are not product claims,illustrative,ready,Highlighted group from same viewer
+side-right,components/side-right.webp,Right side body structure,,project agent,local render of original proxy scene; reference names are not product claims,illustrative,ready,Highlighted group from same viewer
+roof-panel,components/roof-panel.webp,Roof Panel,,project agent,local render of original proxy scene; reference names are not product claims,illustrative,ready,Highlighted group from same viewer
+rear-panel,components/rear-panel.webp,Rear body structure,,project agent,local render of original proxy scene; reference names are not product claims,illustrative,ready,Highlighted group from same viewer
+floor-assy,components/floor-assy.webp,Floor / underbody,,project agent,local render of original proxy scene; reference names are not product claims,illustrative,ready,Highlighted group from same viewer
 crossmember,components/crossmember.webp,Crossmember,https://www.aska.co.jp/business-automotive/,,reference only; verify media rights,illustrative,pending,Optional
 press-3000,facilities/press-3000.webp,3000 TRF,https://autoaska.co.id/mesin-3000-trf/,,user-directed internal demo; public rights unverified,publicly-listed,pending,Use official page photo if allowed
 press-1600,facilities/press-1600.webp,1600 TRF,https://autoaska.co.id/mesin-1600-trf/,,user-directed internal demo; public rights unverified,publicly-listed,pending,Use official page photo if allowed

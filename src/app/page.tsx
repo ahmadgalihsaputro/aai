@@ -1,4 +1,8 @@
 import Image from 'next/image';
+import catalog from '../../assets/components/catalog.json';
+import manifest from '../../assets/models/manifest.json';
+import { VehicleShowcase } from '../features/vehicle-showcase/vehicle-showcase';
+import { demoParts } from '../content/demo-parts';
 
 export default function Home() {
   return (
@@ -16,16 +20,24 @@ export default function Home() {
             <span className="eyebrow">AUTO BODY PARTS</span>
             <h1 className="mt-5">Presisi di setiap komponen.</h1>
             <p className="mt-6 text-lg">Manufaktur komponen otomotif dan sistem robotik untuk kebutuhan industri.</p>
+            <a className="hero-link" href="#explore">Eksplorasi komponen</a>
           </div>
-          <div className="visual-placeholder" aria-label="Ruang visual untuk prototype MPV 3D">
-            <p>Visual 3D sedang disiapkan.</p>
-            <p>Ilustrasi MPV — kategori komponen ilustratif.</p>
+          <div className="hero-visual" aria-label="Ilustrasi MPV konseptual">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={manifest.posterUrl} alt="Ilustrasi MPV konseptual" width={1280} height={800} />
           </div>
         </div>
         <div className="disclosure mx-auto max-w-[1320px] px-5 py-5 md:px-12">
           Prototipe untuk evaluasi internal; bukan situs resmi atau visualisasi produk OEM terverifikasi.
         </div>
       </main>
+      <VehicleShowcase parts={demoParts} bindings={manifest.parts.map(({ id, nodeNames, offset }) => ({
+        id, nodeNames, offset: offset as [number, number, number],
+      }))} posterUrl={manifest.posterUrl} />
+      <footer className="site-footer">
+        <p>Auto Aska Indonesia · Prototipe internal untuk evaluasi.</p>
+        <p>{catalog.description}</p>
+      </footer>
     </>
   );
 }
