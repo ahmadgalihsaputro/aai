@@ -1,0 +1,1 @@
+Kandidat halaman resmi dan target filename ada di asset-register.csv. Agent cari gambar publicly displayed dari sumber tersebut, review hak penggunaan untuk demo, copy versi terpilih lokal. Jika tidak tersedia, gunakan foto industri open-licensed atau ilustrasi dan label sesuai konteks.

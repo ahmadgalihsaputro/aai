@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "description": "Starter catalog: kelompok ilustratif untuk explorer Xpander. Produk aktual Autoaska Indonesia dan mapping OEM belum terverifikasi; ASKA Japan merupakan referensi kelompok, bukan bukti produksi Karawang.",
+  "parts": [
+    {"id":"front-panel","name":"Struktur depan","nameEn":"Front Body Structure","imagePath":"/assets/components/front-panel.webp","verification":"illustrative","assetStatus":"pending","referenceProducts":[{"name":"Cowl Assy","sourceScope":"parent-company-reference","sourceUrl":"https://www.aska.co.jp/product/","mapping":"illustrative-only"}]},
+    {"id":"side-left","name":"Struktur sisi kiri","nameEn":"Left Side Body Structure","imagePath":"/assets/components/side-left.webp","verification":"illustrative","assetStatus":"pending","referenceProducts":[{"name":"Center Pillar","sourceScope":"parent-company-reference","sourceUrl":"https://www.aska.co.jp/saiyo/carparts/","mapping":"illustrative-only"}]},
+    {"id":"side-right","name":"Struktur sisi kanan","nameEn":"Right Side Body Structure","imagePath":"/assets/components/side-right.webp","verification":"illustrative","assetStatus":"pending","referenceProducts":[{"name":"Center Pillar","sourceScope":"parent-company-reference","sourceUrl":"https://www.aska.co.jp/saiyo/carparts/","mapping":"illustrative-only"}]},
+    {"id":"roof-panel","name":"Panel atap","nameEn":"Roof Panel","imagePath":"/assets/components/roof-panel.webp","verification":"illustrative","assetStatus":"pending","referenceProducts":[{"name":"Roof components","sourceScope":"parent-company-reference","sourceUrl":"https://www.aska.co.jp/business-automotive/","mapping":"illustrative-only"}]},
+    {"id":"rear-panel","name":"Struktur belakang","nameEn":"Rear Body Structure","imagePath":"/assets/components/rear-panel.webp","verification":"illustrative","assetStatus":"pending","referenceProducts":[{"name":"Lower Back","sourceScope":"parent-company-reference","sourceUrl":"https://www.aska.co.jp/product/","mapping":"illustrative-only"}]},
+    {"id":"floor-assy","name":"Floor / Underbody Assembly","nameEn":"Floor / Underbody Assembly","imagePath":"/assets/components/floor-assy.webp","verification":"illustrative","assetStatus":"pending","referenceProducts":[{"name":"Frame Sub Assy","sourceScope":"parent-company-reference","sourceUrl":"https://www.aska.co.jp/product/","mapping":"illustrative-only"}]},
+    {"id":"crossmember","name":"Crossmember","nameEn":"Crossmember","imagePath":"/assets/components/crossmember.webp","verification":"illustrative","assetStatus":"pending","optional":true,"referenceProducts":[{"name":"Crossmember","sourceScope":"parent-company-reference","sourceUrl":"https://www.aska.co.jp/business-automotive/","mapping":"illustrative-only"}]}
+  ]
+}
