@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Starter catalog: kelompok ilustratif untuk explorer Xpander. Produk aktual Autoaska Indonesia dan mapping OEM belum terverifikasi; ASKA Japan merupakan referensi kelompok, bukan bukti produksi Karawang.",
+  "description": "Kelompok ilustratif untuk proxy MPV orisinal. Produk aktual Autoaska Indonesia dan mapping OEM belum terverifikasi; ASKA Japan merupakan referensi kelompok, bukan bukti produksi Karawang.",
   "parts": [
     {"id":"front-panel","name":"Struktur depan","nameEn":"Front Body Structure","imagePath":"/assets/components/front-panel.webp","verification":"illustrative","assetStatus":"pending","referenceProducts":[{"name":"Cowl Assy","sourceScope":"parent-company-reference","sourceUrl":"https://www.aska.co.jp/product/","mapping":"illustrative-only"}]},
     {"id":"side-left","name":"Struktur sisi kiri","nameEn":"Left Side Body Structure","imagePath":"/assets/components/side-left.webp","verification":"illustrative","assetStatus":"pending","referenceProducts":[{"name":"Center Pillar","sourceScope":"parent-company-reference","sourceUrl":"https://www.aska.co.jp/saiyo/carparts/","mapping":"illustrative-only"}]},

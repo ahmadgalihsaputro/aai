@@ -1,6 +1,7 @@
 asset_id,local_path,subject,source_page,creator,license_or_permission,verification,asset_status,notes
-logo,brand/logo.svg,Autoaska logo,provided by Galih,,user-provided when received,pending,pending,Accept PNG alternative
-xpander-model,models/xpander-2020-high.glb,Mitsubishi Xpander 2020,https://sketchfab.com/3d-models/mitsubishi-xpander-2020-b74c5df4815b45afbf550330ba10ff5b,ymp889,CC Attribution reportedly listed; verify exact terms,illustrative,candidate,Inspect separability and rights; no download yet
+logo,brand/aai_logo.png,Autoaska logo,provided by Galih,Galih,user-provided for local prototype; public rights unverified,publicly-listed,ready,Original PNG transparent; source preserved; optimized runtime copy only
+xpander-model,models/xpander-2020-high.glb,Mitsubishi Xpander 2020,https://sketchfab.com/3d-models/mitsubishi-xpander-2020-b74c5df4815b45afbf550330ba10ff5b,ymp889,Listing CC BY 4.0; model file download returned HTTP 401,illustrative,candidate,No model included; mesh and OEM rights not inspected; 206185 faces and 7298128-byte GLB listing
+proxy-model,models/manifest.json,Original illustrative MPV,,project agent,original geometry for local prototype,illustrative,pending,No external model; procedural six-group proxy planned for Gate 1
 body,vehicle/body.webp,Vehicle body poster,,project agent,render original or licensed model,illustrative,pending,Render same model as viewer
 body-mobile,vehicle/body-mobile.webp,Mobile vehicle body poster,,project agent,render original or licensed model,illustrative,pending,Mobile optimized
 exploded,vehicle/exploded.webp,Exploded poster,,project agent,render original or licensed model,illustrative,pending,Use same scene
