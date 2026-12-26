@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import heroLarge from './assets/hero-welding-2088.webp';
 import heroSmall from './assets/hero-welding-1100.webp';
-import profilePress from './assets/photos/profile-press.webp';
 import spec3000 from './assets/photos/spec-3000.webp';
 import spec1600 from './assets/photos/spec-1600.webp';
 import facilityStamping from './assets/photos/facility-stamping.webp';
@@ -20,9 +19,18 @@ const NAV = [
   { id: 'autopart', label: 'Autopart' },
   { id: 'fasilitas', label: 'Fasilitas' },
   { id: 'robot-system', label: 'Robot System' },
-  { id: 'berita', label: 'Berita' },
+  { id: 'berita', label: 'Arsip' },
   { id: 'kontak', label: 'Kontak' },
 ];
+
+const CHAPTER_NOTES = {
+  tentang: 'Dari material menuju komponen',
+  autopart: 'Membentuk material',
+  fasilitas: 'Melihat alur pabrik',
+  'robot-system': 'Menyambung dengan robot',
+  berita: 'Rekam jejak',
+  kontak: 'Langkah berikutnya',
+};
 
 const HERO_SPECS = [
   ['Didirikan', '2012'],
@@ -80,8 +88,8 @@ const WELDING_READOUT = [
 
 const COMPANY_FACTS = [
   ['Penghargaan', 'Terbaik Kualitas & Pengiriman Tahunan 2022', newsAward, 'Penyerahan penghargaan kualitas dan pengiriman tahunan 2022'],
-  ['Berita', 'Hari jadi ke-10 AAI, Agustus 2022', newsAnniversary, 'Karyawan PT Auto Aska Indonesia merayakan hari jadi ke-10'],
-  ['Karier', 'Quality Assurance (Staff), Februari 2023'],
+  ['Arsip berita', 'Hari jadi ke-10 AAI, Agustus 2022', newsAnniversary, 'Karyawan PT Auto Aska Indonesia merayakan hari jadi ke-10'],
+  ['Arsip karier', 'Quality Assurance (Staff), Februari 2023 — status lowongan tidak terkonfirmasi'],
   ['Luas bangunan', '17,409 m²'],
   ['Pemegang saham', '100% ASKA Corp.'],
   ['Presiden Direktur', 'Suzuki Shinichi'],
@@ -92,8 +100,6 @@ const Arrow = () => (
     <path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" strokeWidth="1.5" />
   </svg>
 );
-
-const delay = (ms) => ({ '--reveal-delay': `${ms}ms` });
 
 function Section({ index, id, label, title, children, className = '' }) {
   return (
@@ -108,6 +114,7 @@ function Section({ index, id, label, title, children, className = '' }) {
           <h2 className="section__title" id={`${id}-title`}>
             {title}
           </h2>
+          <p className="section__cue">{CHAPTER_NOTES[id]}</p>
         </header>
         <div className="section__body">{children}</div>
       </div>
@@ -117,10 +124,10 @@ function Section({ index, id, label, title, children, className = '' }) {
 
 function Milestones() {
   return (
-    <figure className="milestones glass">
+    <figure className="milestones glass" data-reveal>
       <ol className="milestones__list">
-        {MILESTONES.map(([year, title, copy], i) => (
-          <li key={`${year}-${title}`} data-reveal style={delay(60 + i * 80)}>
+        {MILESTONES.map(([year, title, copy]) => (
+          <li key={`${year}-${title}`}>
             <span className="milestones__year">{year}</span>
             <span className="milestones__dot" aria-hidden="true" />
             <div>
@@ -130,7 +137,7 @@ function Milestones() {
           </li>
         ))}
       </ol>
-      <figcaption className="milestones__cap" data-reveal style={delay(480)}>
+      <figcaption className="milestones__cap">
         <span>Perjalanan perusahaan</span>
         <span>2012 — 2023</span>
       </figcaption>
@@ -142,6 +149,8 @@ export default function App() {
   const menuRef = useRef(null);
   const headerRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState(null);
+  const [motionPaused, setMotionPaused] = useState(false);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -173,6 +182,19 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const sections = document.querySelectorAll('main > section');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries.find((entry) => entry.isIntersecting);
+        if (current) setActiveSection(current.target.id || null);
+      },
+      { rootMargin: '-35% 0px -64% 0px' },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const items = document.querySelectorAll('[data-reveal]');
     if (reduce.matches || !('IntersectionObserver' in window)) {
@@ -180,6 +202,7 @@ export default function App() {
       return;
     }
 
+    document.documentElement.classList.add('has-reveal');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -192,8 +215,21 @@ export default function App() {
     );
 
     items.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove('has-reveal');
+    };
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const { body } = document;
+    const previous = body.style.overflow;
+    body.style.overflow = 'hidden';
+    return () => {
+      body.style.overflow = previous;
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!window.matchMedia('(hover: hover)').matches) return;
@@ -219,6 +255,9 @@ export default function App() {
 
   return (
     <>
+      <a className="skip-link" href="#top">
+        Lewati ke konten utama
+      </a>
       <div className="scroll-progress" aria-hidden="true" />
 
       <header className="site-header" ref={headerRef}>
@@ -229,11 +268,17 @@ export default function App() {
 
         <nav className="site-nav" aria-label="Bagian situs">
           {NAV.map((item) => (
-            <a key={item.id} href={`#${item.id}`}>
+            <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? 'location' : undefined}>
               {item.label}
             </a>
           ))}
         </nav>
+
+        {activeSection && (
+          <span className="site-header__chapter" aria-label={`Bab ${String(NAV.findIndex((item) => item.id === activeSection) + 2).padStart(2, '0')} dari 07: ${NAV.find((item) => item.id === activeSection)?.label}`}>
+            {String(NAV.findIndex((item) => item.id === activeSection) + 2).padStart(2, '0')}/07
+          </span>
+        )}
 
         <button
           className="menu-button"
@@ -263,7 +308,7 @@ export default function App() {
         </div>
         <nav className="menu__nav" aria-label="Bagian situs">
           {NAV.map((item, i) => (
-            <a key={item.id} href={`#${item.id}`} onClick={closeMenu}>
+            <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? 'location' : undefined} onClick={closeMenu}>
               <span>{String(i + 2).padStart(2, '0')}</span>
               {item.label}
             </a>
@@ -273,7 +318,7 @@ export default function App() {
       </dialog>
 
       <main id="top">
-        <section className="hero" aria-labelledby="hero-title">
+        <section className={`hero${motionPaused ? ' hero--paused' : ''}`} aria-labelledby="hero-title">
           <div className="hero__media">
             <img
               src={heroLarge}
@@ -285,7 +330,7 @@ export default function App() {
               fetchPriority="high"
               decoding="async"
             />
-            <WeldingSparks />
+            <WeldingSparks paused={motionPaused} />
           </div>
 
           <div className="wrap hero__content">
@@ -314,6 +359,14 @@ export default function App() {
                 <span>Lihat fasilitas</span>
               </a>
             </div>
+            <button
+              className="hero__motion"
+              type="button"
+              aria-pressed={motionPaused}
+              onClick={() => setMotionPaused((paused) => !paused)}
+            >
+              {motionPaused ? 'Putar animasi' : 'Jeda animasi'}
+            </button>
           </div>
 
           <dl className="wrap hero__ledger glass">
@@ -331,23 +384,54 @@ export default function App() {
           id="tentang"
           label="Tentang Kami"
           title="Berkeinginan besar, tantangan"
-          className="section--description"
+          className="section--center"
         >
-          <figure className="profile-banner glass" data-reveal>
-            <img
-              src={profilePress}
-              alt="Mesin press Tandem di area produksi PT Auto Aska Indonesia"
-              width="609"
-              height="326"
-              loading="lazy"
-              decoding="async"
-            />
+          <figure className="process-story" aria-label="Ilustrasi tahapan produksi" data-reveal>
+            <div className="process-story__top">
+              <span>PETA PROSES / 01—04</span>
+              <span>Material → komponen</span>
+            </div>
+            <span className="process-story__line" aria-hidden="true" />
+            <ol className="process-story__steps">
+              <li>
+                <svg viewBox="0 0 88 88" aria-hidden="true">
+                  <path d="M13 28h53l9 30H22zM13 28l10-7h53l-10 7M22 58l10-7h43" />
+                  <path d="M30 34h31M32 41h17" className="process-story__fine" />
+                </svg>
+                <span className="process-story__index">01 / MATERIAL</span>
+                <span className="process-story__stage">Lembaran</span>
+                <span className="process-story__detail">Awal bentuk</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 88 88" aria-hidden="true">
+                  <path d="M14 17h60M21 17v43m46-43v43M14 60h60M30 27h28l-8 13H38zM34 60l4-12h12l4 12" />
+                  <path d="M44 28v10M32 68h24" className="process-story__fine" />
+                </svg>
+                <span className="process-story__index">02 / PRESS</span>
+                <span className="process-story__stage">Stamping</span>
+                <span className="process-story__detail">Bentuk presisi</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 88 88" aria-hidden="true">
+                  <path d="M18 57h50M23 57V43h18v14m5 0V40h19v17M35 24l10 9-8 7M46 17l14 13-9 10M60 30l9-9" />
+                  <path d="M36 41l-9-7m13 8 3-12m4 13 10-7" className="process-story__fine" />
+                </svg>
+                <span className="process-story__index">03 / LAS</span>
+                <span className="process-story__stage">Pengelasan</span>
+                <span className="process-story__detail">Sambungan kuat</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 88 88" aria-hidden="true">
+                  <path d="M12 54l11-25h43l10 25-9 8H22zM23 29l14 19h28M37 48l-15 14m27-33-12 19M76 54H12" />
+                  <path d="M24 22h40M30 68h31" className="process-story__fine" />
+                </svg>
+                <span className="process-story__index">04 / HASIL</span>
+                <span className="process-story__stage">Komponen</span>
+                <span className="process-story__detail">Siap digunakan</span>
+              </li>
+            </ol>
             <figcaption>
-              <span className="profile-banner__tag">
-                <span className="tick" aria-hidden="true" />
-                Area produksi
-              </span>
-              <span>Suryacipta City of Industry, Karawang</span>
+              Ilustrasi alur produksi, bukan dokumentasi lini pabrik AAI.
             </figcaption>
           </figure>
           <div className="description">
@@ -366,8 +450,8 @@ export default function App() {
                 </p>
               </div>
               <dl className="stat-grid">
-                {PROFILE_STATS.map(([label, value], i) => (
-                  <div className="stat-card glass" key={label} data-reveal style={delay(80 + i * 60)}>
+                {PROFILE_STATS.map(([label, value]) => (
+                  <div className="stat-card glass" key={label}>
                     <dt>{label}</dt>
                     <dd>{value}</dd>
                   </div>
@@ -383,19 +467,18 @@ export default function App() {
           id="autopart"
           label="Autopart Division"
           title="Kapasitas produksi di Karawang"
-          className="section--specs"
+          className="section--reverse"
         >
           <p className="lead section__lead" data-reveal>
             Kapasitas stamping, press, dan las yang terpasang di pabrik
             Suryacipta City of Industry.
           </p>
           <div className="spec-grid">
-            {SPECS.map(([label, value, note, img, alt], i) => (
+            {SPECS.map(([label, value, note, img, alt]) => (
               <article
                 className={`spec-card glass${img ? ' spec-card--media' : ''}`}
                 key={label}
-                data-reveal
-                style={delay(60 + i * 45)}
+                data-reveal={img ? '' : undefined}
               >
                 {img && (
                   <figure className="spec-card__media">
@@ -417,11 +500,10 @@ export default function App() {
           id="fasilitas"
           label="Fasilitas"
           title="Dari stamping hingga pengiriman"
-          className="section--compatibility"
         >
-          <div className="facility-grid">
-            {FACILITIES.map(([num, title, copy, img, alt], i) => (
-              <article className="facility-card glass" key={num} data-reveal style={delay(60 + i * 70)}>
+          <div className="facility-grid" data-reveal>
+            {FACILITIES.map(([num, title, copy, img, alt]) => (
+              <article className="facility-card glass" key={num}>
                 <figure className="facility-card__media">
                   <img src={img} alt={alt} loading="lazy" decoding="async" />
                 </figure>
@@ -440,7 +522,7 @@ export default function App() {
           id="robot-system"
           label="Robot System Division"
           title="Las robotik dan aplikasi industri"
-          className="section--integrated"
+          className="section--center"
         >
           <p className="lead section__lead" data-reveal>
             Dua produk inti robot system dan pengalaman aplikasi yang mencakup
@@ -449,14 +531,14 @@ export default function App() {
           <div className="integrated">
             <div className="feature-grid">
               {ROBOT_FEATURES.map(([title, copy], i) => (
-                <article className="feature glass" key={title} data-reveal style={delay(60 + i * 60)}>
+                <article className="feature glass" key={title}>
                   <span className="feature__num">0{i + 1}</span>
                   <h3>{title}</h3>
                   <p>{copy}</p>
                 </article>
               ))}
             </div>
-            <aside className="readout glass" aria-label="Data instalasi las" data-reveal style={delay(160)}>
+            <aside className="readout glass" aria-label="Data instalasi las" data-reveal>
               <p className="readout__head">
                 <span className="tick" aria-hidden="true" />
                 Instalasi las
@@ -484,17 +566,15 @@ export default function App() {
         <Section
           index="06"
           id="berita"
-          label="Berita & Karier"
-          title="Kabar terbaru dan data perusahaan"
-          className="section--other"
+          label="Arsip & Profil"
+          title="Rekam jejak perusahaan"
+          className="section--reverse"
         >
           <dl className="other-grid">
             {COMPANY_FACTS.map(([label, value, img, alt], i) => (
               <div
-                className={`fact-card glass${img ? ' fact-card--media' : ''}${i === 0 ? ' fact-card--award' : ''}${i === 1 ? ' fact-card--news' : ''}`}
+                className={`fact-card glass${i === 0 ? ' fact-card--award' : ''}${i === 1 ? ' fact-card--news' : ''}`}
                 key={label}
-                data-reveal
-                style={delay(60 + i * 55)}
               >
                 {img && (
                   <figure className="fact-card__media">
@@ -515,9 +595,9 @@ export default function App() {
           id="kontak"
           label="Kontak"
           title="Hubungi PT Auto Aska Indonesia"
-          className="section--contact"
+          className="section--contact section--center"
         >
-          <div className="contact glass" data-reveal style={delay(60)}>
+          <div className="contact glass" data-reveal>
             <div className="contact__main">
               <p className="contact__lead">
                 Untuk informasi produk, kerja sama bisnis, atau karier, hubungi
@@ -557,17 +637,17 @@ export default function App() {
             </div>
           </div>
         </Section>
-
-        <footer className="wrap site-footer">
-          <div>
-            <span>PT AUTO ASKA INDONESIA</span>
-            <span>Auto Body Parts &amp; Robot System / Karawang, Jawa Barat</span>
-          </div>
-          <div>
-            <span>© 2026 PT Auto Aska Indonesia</span>
-          </div>
-        </footer>
       </main>
+
+      <footer className="wrap site-footer">
+        <div>
+          <span>PT AUTO ASKA INDONESIA</span>
+          <span>Auto Body Parts &amp; Robot System / Karawang, Jawa Barat</span>
+        </div>
+        <div>
+          <span>© 2026 PT Auto Aska Indonesia</span>
+        </div>
+      </footer>
     </>
   );
 }

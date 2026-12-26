@@ -38,7 +38,7 @@ function spawnSpark(width, height, prime = false) {
   };
 }
 
-export default function WeldingSparks() {
+export default function WeldingSparks({ paused = false }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -135,16 +135,30 @@ export default function WeldingSparks() {
       }
     };
 
+    const shouldRun = () => visible && !document.hidden && !reduce.matches && !paused;
+
     const loop = (now) => {
-      frame = requestAnimationFrame(loop);
+      frame = 0;
+      if (!shouldRun()) return;
       if (!last) last = now;
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      if (!visible || document.hidden || reduce.matches) return;
       draw(dt);
+      frame = requestAnimationFrame(loop);
     };
 
-    const syncReducedMotion = () => {
+    const sync = () => {
+      if (shouldRun()) {
+        if (!frame) {
+          last = 0;
+          frame = requestAnimationFrame(loop);
+        }
+        return;
+      }
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
       if (reduce.matches) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
@@ -157,21 +171,24 @@ export default function WeldingSparks() {
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
+        sync();
       },
       { threshold: 0 },
     );
     visibilityObserver.observe(canvas);
 
-    frame = requestAnimationFrame(loop);
-    reduce.addEventListener('change', syncReducedMotion);
+    document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', sync);
+    sync();
 
     return () => {
-      cancelAnimationFrame(frame);
+      if (frame) cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
-      reduce.removeEventListener('change', syncReducedMotion);
+      document.removeEventListener('visibilitychange', sync);
+      reduce.removeEventListener('change', sync);
     };
-  }, []);
+  }, [paused]);
 
   return <canvas ref={canvasRef} className="hero__sparks" aria-hidden="true" />;
 }
