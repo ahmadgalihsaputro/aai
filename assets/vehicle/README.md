@@ -1,1 +1,0 @@
-Agent: render body.webp, body-mobile.webp dan exploded.webp dari scene yang sama dengan viewer, lewat Blender/Three.js offscreen jika model tersedia. Image generation boleh untuk poster ilustrasi. Jangan menyebut poster sebagai GLB.
