@@ -10,9 +10,7 @@ import facilityDelivery from './assets/photos/facility-delivery.webp';
 import robotSpot from './assets/photos/robot-spot.webp';
 import newsAward from './assets/photos/news-award.webp';
 import newsAnniversary from './assets/photos/news-anniversary.webp';
-import contactFactory from './assets/photos/contact-factory.webp';
 import askaLogo from './assets/aska-logo.png';
-import WeldingSparks from './WeldingSparks.jsx';
 
 const NAV = [
   { id: 'tentang', label: 'Tentang' },
@@ -34,40 +32,43 @@ const CHAPTER_NOTES = {
 
 const HERO_SPECS = [
   ['Didirikan', '2012'],
-  ['Luas tanah', '54,768 m²'],
+  ['Luas tanah', '54.768 m²'],
   ['Divisi bisnis', '02'],
-  ['Transfer press', '3,000 t'],
+  ['Transfer press', '3.000 t'],
 ];
 
 const PROFILE_STATS = [
   ['Didirikan', 'Juli 2012'],
   ['Beroperasi', 'Agustus 2014'],
-  ['Luas bangunan', '17,409 m²'],
+  ['Luas bangunan', '17.409 m²'],
   ['Modal awal', 'USD 20 juta'],
 ];
 
 const MILESTONES = [
   ['2012', 'Pendirian perusahaan', 'PT Auto Aska Indonesia didirikan pada Juli 2012 di Suryacipta City of Industry, Karawang.'],
-  ['Mei 2014', 'Pembangunan selesai', 'Fasilitas produksi selesai dibangun di lahan seluas 54,768 m².'],
+  ['Mei 2014', 'Pembangunan selesai', 'Fasilitas produksi selesai dibangun di lahan seluas 54.768 m².'],
   ['Agu 2014', 'Mulai beroperasi', 'Pabrik mulai beroperasi dengan dua divisi bisnis utama.'],
   ['2022', 'Hari jadi ke-10', 'AAI merayakan sepuluh tahun operasi di Indonesia.'],
   ['2023', 'Penghargaan kualitas dan pengiriman', 'Menerima penghargaan Terbaik Kualitas dan Pengiriman Tahunan 2022.'],
 ];
 
+const TRANSFER_PRESSES = [
+  ['Mesin 3000 TRF', '3.000 ton', spec3000, 'Mesin 3.000 ton Transfer Press di area stamping'],
+  ['Mesin 1600 TRF', '1.600 ton', spec1600, 'Mesin 1.600 ton Transfer Press di area stamping'],
+];
+
 const SPECS = [
-  ['Mesin 3000 TRF', '3000 ton', 'Transfer Press', spec3000, 'Mesin 3000 ton Transfer Press di area stamping'],
-  ['Mesin 1600 TRF', '1600 ton', 'Transfer Press', spec1600, 'Mesin 1600 ton Transfer Press di area stamping'],
   ['Mesin 800 BLK', '800 ton', 'Blanking Line (progresif)'],
   ['Mesin 200 BLK', '200 ton', 'Blanking Line (progresif)'],
   ['Press Area', '100–250 ton', 'Tandem Press, 11 set'],
-  ['Robot ARC Welding', '2 set', 'Co2, Plasma, TIG'],
+  ['Robot ARC Welding', '2 set', 'CO₂, Plasma, TIG'],
   ['Robot Spot Welding', '5 set', 'Las titik robotik'],
   ['Spot Welding', '32 set', '24 set SSW, 8 set portable'],
 ];
 
 const FACILITIES = [
-  ['01', 'Stamping & Press', 'Mesin 3000 TRF, 1600 TRF, 800 BLK, dan 200 BLK; Press Area dengan Tandem Press 100T–250T sebanyak 11 set.', facilityStamping, 'Lini stamping dan press di pabrik Karawang'],
-  ['02', 'Area Welding', 'Co2 Robot ARC Welding (Plasma, TIG) 2 set, Robot Spot Welding 5 set, Spot Welding Portable 8 set, dan Spot Welding (SSW) 24 set.', facilityWelding, 'Sel las robot ARC welding di area welding'],
+  ['01', 'Stamping & Press', 'Lembaran logam dibentuk di area stamping dengan Transfer Press, Blanking Line, dan Tandem Press.', facilityStamping, 'Lini stamping dan press di pabrik Karawang'],
+  ['02', 'Area Welding', 'Area penyambungan komponen dilengkapi robot las busur, robot las titik, mesin las titik SSW, dan mesin portabel.', facilityWelding, 'Sel las robot ARC welding di area welding'],
   ['03', 'Area Mekanik', '100 TN Dies Spotting, CNC machine, milling machine, lathe machine, polishing machine, bending machine, drilling machine, dan shearing machine.', facilityCnc, 'Mesin CNC di area mekanik'],
   ['04', 'Area Pengiriman', 'Area pengiriman dan penyimpanan komponen di Suryacipta City of Industry, Karawang.', facilityDelivery, 'Area pengiriman dan penyimpanan komponen'],
 ];
@@ -75,25 +76,80 @@ const FACILITIES = [
 const ROBOT_FEATURES = [
   ['Arc Welding System', 'Solusi las busur robotik untuk aplikasi manufaktur.'],
   ['Spot Welding System', 'Solusi las titik robotik untuk lini produksi.'],
-  ['Application Experience', 'Pengalaman aplikasi robot system di lingkungan produksi.'],
-  ['Non-Auto Industry', 'Penerapan robot system untuk industri di luar otomotif.'],
+  ['Pengalaman Aplikasi', 'Pengalaman aplikasi robot system di lingkungan produksi.'],
+  ['Industri Non-Otomotif', 'Penerapan robot system untuk industri di luar otomotif.'],
 ];
 
 const WELDING_READOUT = [
-  ['Robot ARC welding', '2 set'],
-  ['Robot spot welding', '5 set'],
-  ['Spot welding portable', '8 set'],
-  ['Spot welding SSW', '24 set'],
+  ['Robot ARC Welding', '2 set'],
+  ['Robot Spot Welding', '5 set'],
+  ['Spot Welding Portable', '8 set'],
+  ['Spot Welding SSW', '24 set'],
 ];
 
 const COMPANY_FACTS = [
-  ['Penghargaan', 'Terbaik Kualitas & Pengiriman Tahunan 2022', newsAward, 'Penyerahan penghargaan kualitas dan pengiriman tahunan 2022'],
-  ['Arsip berita', 'Hari jadi ke-10 AAI, Agustus 2022', newsAnniversary, 'Karyawan PT Auto Aska Indonesia merayakan hari jadi ke-10'],
-  ['Arsip karier', 'Quality Assurance (Staff), Februari 2023 — status lowongan tidak terkonfirmasi'],
-  ['Luas bangunan', '17,409 m²'],
-  ['Pemegang saham', '100% ASKA Corp.'],
+  ['Arsip karier', 'Quality Assurance (Staff), Februari 2023 (arsip)'],
+  ['Pemegang saham', '100% Aska Corp.'],
   ['Presiden Direktur', 'Suzuki Shinichi'],
 ];
+
+function FolderCard({
+  as: Tag = 'article',
+  image,
+  alt,
+  title,
+  subtitle,
+  meta,
+  badge,
+  className = '',
+  objectPosition,
+}) {
+  const mediaRef = useRef(null);
+
+  function previewPhoto() {
+    if (!matchMedia('(hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference)').matches) return;
+
+    const media = mediaRef.current;
+    if (media.getAnimations().length) return;
+
+    const lift = getComputedStyle(media).getPropertyValue('--folder-photo-lift');
+    media.animate(
+      [
+        { transform: 'none', easing: 'ease-out' },
+        { transform: lift, offset: 0.4, easing: 'ease-in-out' },
+        { transform: 'none' },
+      ],
+      { duration: 680 },
+    );
+  }
+
+  return (
+    <Tag className={`folder-card ${className}`} data-reveal onClick={previewPhoto}>
+      <div className="folder-card__back" aria-hidden="true" />
+      <figure className="folder-card__media" ref={mediaRef}>
+        <img
+          src={image}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          style={objectPosition ? { objectPosition } : undefined}
+        />
+      </figure>
+      <div className="folder-card__flap-wrap">
+        <div className="folder-card__flap">
+          <div className="folder-card__head">
+            <h3 className="folder-card__title">{title}</h3>
+            {subtitle && <p className="folder-card__sub">{subtitle}</p>}
+          </div>
+          <div className="folder-card__foot">
+            <span className="folder-card__meta">{meta}</span>
+            <span className="folder-card__badge">{badge}</span>
+          </div>
+        </div>
+      </div>
+    </Tag>
+  );
+}
 
 const Arrow = () => (
   <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -148,18 +204,39 @@ function Milestones() {
 export default function App() {
   const menuRef = useRef(null);
   const headerRef = useRef(null);
+  const logoCardRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
-  const [motionPaused, setMotionPaused] = useState(false);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sections = Array.from(document.querySelectorAll('main > section[id]'));
     let frame = 0;
 
     const update = () => {
       frame = 0;
       const y = window.scrollY || 0;
       headerRef.current?.classList.toggle('is-scrolled', y > 24);
+
+      if (sections.length) {
+        const atBottom =
+          y + window.innerHeight >= document.documentElement.scrollHeight - 24;
+        if (y < 80) {
+          setActiveSection(null);
+        } else if (atBottom) {
+          setActiveSection(sections[sections.length - 1].id);
+        } else {
+          const marker = window.innerHeight * 0.35;
+          let current = null;
+          for (const section of sections) {
+            if (section.getBoundingClientRect().top <= marker) {
+              current = section.id;
+            }
+          }
+          setActiveSection(current);
+        }
+      }
+
       if (reduce.matches || CSS.supports('animation-timeline: scroll()')) return;
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       const progress = scrollable > 0 ? y / scrollable : 0;
@@ -179,19 +256,6 @@ export default function App() {
       window.removeEventListener('resize', onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
-
-  useEffect(() => {
-    const sections = document.querySelectorAll('main > section');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const current = entries.find((entry) => entry.isIntersecting);
-        if (current) setActiveSection(current.target.id || null);
-      },
-      { rootMargin: '-35% 0px -64% 0px' },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -232,16 +296,68 @@ export default function App() {
   }, [menuOpen]);
 
   useEffect(() => {
-    if (!window.matchMedia('(hover: hover)').matches) return;
-    const onMove = (event) => {
-      const card = event.target instanceof Element ? event.target.closest('.glass') : null;
-      if (!card) return;
+    const card = logoCardRef.current;
+    if (!card) return;
+    if (
+      !window.matchMedia('(hover: hover)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    let frame = 0;
+    let lastEvent = null;
+
+    const apply = () => {
+      frame = 0;
+      const event = lastEvent;
+      if (!event) return;
       const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const nx = x / rect.width - 0.5;
+      const ny = y / rect.height - 0.5;
+      card.style.setProperty('--rx', `${(-ny * 14).toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${(nx * 14).toFixed(2)}deg`);
+
+      const sheen = card.querySelector('.logo-tilt__sheen');
+      if (sheen) {
+        const sRect = sheen.getBoundingClientRect();
+        sheen.style.setProperty('--mx', `${(event.clientX - sRect.left).toFixed(1)}px`);
+        sheen.style.setProperty('--my', `${(event.clientY - sRect.top).toFixed(1)}px`);
+      }
     };
-    document.addEventListener('pointermove', onMove, { passive: true });
-    return () => document.removeEventListener('pointermove', onMove);
+
+    const onMove = (event) => {
+      lastEvent = event;
+      if (frame) return;
+      frame = requestAnimationFrame(apply);
+    };
+
+    const onEnter = () => {
+      card.classList.add('is-tilting');
+    };
+
+    const onLeave = () => {
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      lastEvent = null;
+      card.classList.remove('is-tilting');
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    };
+
+    card.addEventListener('pointerenter', onEnter);
+    card.addEventListener('pointermove', onMove, { passive: true });
+    card.addEventListener('pointerleave', onLeave);
+    return () => {
+      card.removeEventListener('pointerenter', onEnter);
+      card.removeEventListener('pointermove', onMove);
+      card.removeEventListener('pointerleave', onLeave);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   const openMenu = () => {
@@ -253,8 +369,34 @@ export default function App() {
     if (menuRef.current?.open) menuRef.current?.close();
   };
 
+  const handleDialogClick = (event) => {
+    if (typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype) {
+      return;
+    }
+    const dialog = menuRef.current;
+    if (!dialog || event.target !== dialog || event.detail === 0) return;
+    const rect = dialog.getBoundingClientRect();
+    const outside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+    if (outside) closeMenu();
+  };
+
+  const totalChapters = String(NAV.length + 1).padStart(2, '0');
+  const activeIndex = activeSection ? NAV.findIndex((item) => item.id === activeSection) : -1;
+  const activeChapter = activeIndex >= 0 ? String(activeIndex + 2).padStart(2, '0') : null;
+
   return (
     <>
+      <svg className="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="folder-flap-clip" clipPathUnits="objectBoundingBox">
+            <path d="M 0,0.12 Q 0,0 0.065,0 L 0.42,0 C 0.485,0 0.505,0.155 0.57,0.155 L 0.935,0.155 Q 1,0.155 1,0.275 L 1,0.88 Q 1,1 0.935,1 L 0.065,1 Q 0,1 0,0.88 Z" />
+          </clipPath>
+        </defs>
+      </svg>
       <a className="skip-link" href="#top">
         Lewati ke konten utama
       </a>
@@ -266,7 +408,7 @@ export default function App() {
           <span>AUTO ASKA INDONESIA</span>
         </a>
 
-        <nav className="site-nav" aria-label="Bagian situs">
+        <nav className="site-nav" aria-label="Navigasi utama">
           {NAV.map((item) => (
             <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? 'location' : undefined}>
               {item.label}
@@ -274,9 +416,9 @@ export default function App() {
           ))}
         </nav>
 
-        {activeSection && (
-          <span className="site-header__chapter" aria-label={`Bab ${String(NAV.findIndex((item) => item.id === activeSection) + 2).padStart(2, '0')} dari 07: ${NAV.find((item) => item.id === activeSection)?.label}`}>
-            {String(NAV.findIndex((item) => item.id === activeSection) + 2).padStart(2, '0')}/07
+        {activeChapter && (
+          <span className="site-header__chapter" aria-label={`Bab ${activeChapter} dari ${totalChapters}: ${NAV[activeIndex]?.label}`}>
+            {activeChapter}/{totalChapters}
           </span>
         )}
 
@@ -298,15 +440,16 @@ export default function App() {
         ref={menuRef}
         aria-labelledby="menu-title"
         onClose={() => setMenuOpen(false)}
+        onClick={handleDialogClick}
         {...{ closedby: 'any' }}
       >
         <div className="menu__head">
-          <span className="menu__title" id="menu-title">Index</span>
+          <span className="menu__title" id="menu-title">Indeks</span>
           <button className="menu__close" type="button" onClick={closeMenu}>
-            Close <span aria-hidden="true">×</span>
+            Tutup <span aria-hidden="true">×</span>
           </button>
         </div>
-        <nav className="menu__nav" aria-label="Bagian situs">
+        <nav className="menu__nav" aria-label="Navigasi menu">
           {NAV.map((item, i) => (
             <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? 'location' : undefined} onClick={closeMenu}>
               <span>{String(i + 2).padStart(2, '0')}</span>
@@ -318,7 +461,7 @@ export default function App() {
       </dialog>
 
       <main id="top">
-        <section className={`hero${motionPaused ? ' hero--paused' : ''}`} aria-labelledby="hero-title">
+        <section className="hero" aria-labelledby="hero-title">
           <div className="hero__media">
             <img
               src={heroLarge}
@@ -330,7 +473,6 @@ export default function App() {
               fetchPriority="high"
               decoding="async"
             />
-            <WeldingSparks paused={motionPaused} />
           </div>
 
           <div className="wrap hero__content">
@@ -340,16 +482,11 @@ export default function App() {
               <span>PT Auto Aska Indonesia / Suryacipta City of Industry, Karawang</span>
             </p>
             <h1 className="hero__title" id="hero-title">
-              <span>Auto body parts,</span>
+              <span>AUTO BODY PARTS</span>
               <span>
-                dan <strong className="hero__accent">robot system</strong>
+                & <strong className="hero__accent">ROBOT SYSTEM</strong>
               </span>
             </h1>
-            <p className="hero__lede">
-              PT Auto Aska Indonesia adalah anak perusahaan Aska Corporation,
-              Jepang, yang memproduksi komponen body otomotif dan solusi robot
-              system sejak 2012 di Karawang, Jawa Barat.
-            </p>
             <div className="hero__actions">
               <a className="button button--primary" href="#kontak">
                 <span>Hubungi kami</span>
@@ -359,19 +496,11 @@ export default function App() {
                 <span>Lihat fasilitas</span>
               </a>
             </div>
-            <button
-              className="hero__motion"
-              type="button"
-              aria-pressed={motionPaused}
-              onClick={() => setMotionPaused((paused) => !paused)}
-            >
-              {motionPaused ? 'Putar animasi' : 'Jeda animasi'}
-            </button>
           </div>
 
-          <dl className="wrap hero__ledger glass">
+          <dl className="wrap hero__ledger">
             {HERO_SPECS.map(([label, value]) => (
-              <div key={label}>
+              <div className="hero__ledger-card glass" key={label}>
                 <dt>{label}</dt>
                 <dd>{value}</dd>
               </div>
@@ -391,8 +520,9 @@ export default function App() {
               <span>PETA PROSES / 01—04</span>
               <span>Material → komponen</span>
             </div>
-            <span className="process-story__line" aria-hidden="true" />
-            <ol className="process-story__steps">
+            <div className="process-story__track">
+              <span className="process-story__line" aria-hidden="true" />
+              <ol className="process-story__steps">
               <li>
                 <svg viewBox="0 0 88 88" aria-hidden="true">
                   <path d="M13 28h53l9 30H22zM13 28l10-7h53l-10 7M22 58l10-7h43" />
@@ -429,9 +559,10 @@ export default function App() {
                 <span className="process-story__stage">Komponen</span>
                 <span className="process-story__detail">Siap digunakan</span>
               </li>
-            </ol>
+              </ol>
+            </div>
             <figcaption>
-              Ilustrasi alur produksi, bukan dokumentasi lini pabrik AAI.
+              Diagram alur proses manufaktur secara konseptual (bukan dokumentasi lini pabrik).
             </figcaption>
           </figure>
           <div className="description">
@@ -439,8 +570,8 @@ export default function App() {
               <div className="description__panel glass" data-reveal>
                 <p className="lead">
                   PT Auto Aska Indonesia bergerak di bidang manufaktur otomotif
-                  sejak 2012 dengan dua divisi bisnis: Auto Mobile Part Division
-                  dan Robot System Division.
+                  sejak 2012 dengan dua divisi bisnis: Autopart Division dan
+                  Robot System Division.
                 </p>
                 <p>
                   Perusahaan merupakan anak perusahaan Aska Corporation, Jepang,
@@ -470,29 +601,30 @@ export default function App() {
           className="section--reverse"
         >
           <p className="lead section__lead" data-reveal>
-            Kapasitas stamping, press, dan las yang terpasang di pabrik
-            Suryacipta City of Industry.
+            Stamping membentuk lembaran logam. Pengelasan menyatukan komponen.
+            Berikut kapasitas peralatan di pabrik Suryacipta City of Industry.
           </p>
           <div className="spec-grid">
-            {SPECS.map(([label, value, note, img, alt]) => (
-              <article
-                className={`spec-card glass${img ? ' spec-card--media' : ''}`}
+            {TRANSFER_PRESSES.map(([label, value, img, alt]) => (
+              <FolderCard
                 key={label}
-                data-reveal={img ? '' : undefined}
-              >
-                {img && (
-                  <figure className="spec-card__media">
-                    <img src={img} alt={alt} loading="lazy" decoding="async" />
-                  </figure>
-                )}
-                <div className="spec-card__body">
-                  <p className="spec-card__label">{label}</p>
-                  <p className="spec-card__value">{value}</p>
-                  <p className="spec-card__note">{note}</p>
-                </div>
-              </article>
+                image={img}
+                alt={alt}
+                title={label}
+                subtitle="Transfer Press"
+                meta="Kapasitas"
+                badge={value}
+              />
             ))}
           </div>
+          <dl className="spec-list glass" aria-label="Kapasitas mesin lainnya">
+            {SPECS.map(([label, value, note]) => (
+              <div className="spec-list__row" key={label}>
+                <dt>{label}<span className="spec-card__note">{note}</span></dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </Section>
 
         <Section
@@ -501,18 +633,18 @@ export default function App() {
           label="Fasilitas"
           title="Dari stamping hingga pengiriman"
         >
-          <div className="facility-grid" data-reveal>
+          <div className="facility-grid">
             {FACILITIES.map(([num, title, copy, img, alt]) => (
-              <article className="facility-card glass" key={num}>
-                <figure className="facility-card__media">
-                  <img src={img} alt={alt} loading="lazy" decoding="async" />
-                </figure>
-                <div className="facility-card__body">
-                  <span className="facility-card__num">{num}</span>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
-                </div>
-              </article>
+              <FolderCard
+                key={num}
+                className="folder-card--facility"
+                image={img}
+                alt={alt}
+                title={title}
+                subtitle={copy}
+                meta="Area produksi"
+                badge={num}
+              />
             ))}
           </div>
         </Section>
@@ -539,26 +671,31 @@ export default function App() {
               ))}
             </div>
             <aside className="readout glass" aria-label="Data instalasi las" data-reveal>
-              <p className="readout__head">
-                <span className="tick" aria-hidden="true" />
-                Instalasi las
-              </p>
-              <dl className="readout__list">
-                {WELDING_READOUT.map(([label, value]) => (
-                  <div className="readout__row" key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <figure className="readout__media">
-                <img
-                  src={robotSpot}
-                  alt="Robot spot welding 5 set di area welding"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
+              <div className="readout__info">
+                <p className="readout__head">
+                  <span className="tick" aria-hidden="true" />
+                  Instalasi las
+                </p>
+                <dl className="readout__list">
+                  {WELDING_READOUT.map(([label, value]) => (
+                    <div className="readout__row" key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <FolderCard
+                as="div"
+                className="folder-card--compact"
+                image={robotSpot}
+                alt="Robot spot welding 5 set di area welding"
+                title="Robot Spot Welding"
+                subtitle="Lini las titik robotik"
+                meta="Area welding"
+                badge="5 set"
+                objectPosition="center 55%"
+              />
             </aside>
           </div>
         </Section>
@@ -570,24 +707,38 @@ export default function App() {
           title="Rekam jejak perusahaan"
           className="section--reverse"
         >
-          <dl className="other-grid">
-            {COMPANY_FACTS.map(([label, value, img, alt], i) => (
-              <div
-                className={`fact-card glass${i === 0 ? ' fact-card--award' : ''}${i === 1 ? ' fact-card--news' : ''}`}
-                key={label}
-              >
-                {img && (
-                  <figure className="fact-card__media">
-                    <img src={img} alt={alt} loading="lazy" decoding="async" />
-                  </figure>
-                )}
+          <ul className="other-grid">
+            <FolderCard
+              as="li"
+              className="folder-card--award"
+              image={newsAward}
+              alt="Penyerahan penghargaan kualitas dan pengiriman tahunan 2022"
+              title="Penghargaan"
+              subtitle="Terbaik Kualitas & Pengiriman Tahunan 2022"
+              meta="Arsip penghargaan"
+              badge="2022"
+              objectPosition="center 24%"
+            />
+            <FolderCard
+              as="li"
+              className="folder-card--news"
+              image={newsAnniversary}
+              alt="Karyawan PT Auto Aska Indonesia merayakan hari jadi ke-10 pada 16 Juli 2022"
+              title="Hari jadi ke-10"
+              subtitle="Satu dekade PT Auto Aska Indonesia"
+              meta="16 Juli 2022"
+              badge="10 th"
+              objectPosition="center 20%"
+            />
+            {COMPANY_FACTS.map(([label, value]) => (
+              <li className="fact-card glass" key={label}>
                 <div className="fact-card__body">
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
+                  <p className="fact-card__label">{label}</p>
+                  <p className="fact-card__value">{value}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </dl>
+          </ul>
         </Section>
 
         <Section
@@ -600,40 +751,86 @@ export default function App() {
           <div className="contact glass" data-reveal>
             <div className="contact__main">
               <p className="contact__lead">
-                Untuk informasi produk, kerja sama bisnis, atau karier, hubungi
-                kami di Suryacipta City of Industry, Karawang.
+                Untuk informasi produk, kerja sama bisnis, atau informasi
+                karier, hubungi tim PT Auto Aska Indonesia.
               </p>
               <div className="contact__actions">
                 <a className="button button--primary" href="mailto:info@autoaska.co.id">
-                  <span>Kirim email</span>
+                  <span>info@autoaska.co.id</span>
                   <Arrow />
                 </a>
-                <a className="contact__mail" href="mailto:info@autoaska.co.id">
-                  info@autoaska.co.id
+              </div>
+
+              <dl className="contact__details">
+                <div className="contact__row">
+                  <dt>Telepon</dt>
+                  <dd>
+                    <a className="contact__link" href="tel:+622678637771">
+                      0267-863-7771
+                    </a>
+                  </dd>
+                </div>
+                <div className="contact__row">
+                  <dt>Fax</dt>
+                  <dd>0267-868-7770</dd>
+                </div>
+                <div className="contact__row">
+                  <dt>Alamat pabrik</dt>
+                  <dd>
+                    <address className="contact__address-text">
+                      Suryacipta City of Industry, Jl. Surya Utama Kav. 1-44
+                      <br />
+                      Desa Kutanegara, Kec. Ciampel, Karawang 41363, Jawa Barat
+                    </address>
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="contact__map-box">
+                <iframe
+                  className="contact__map-frame"
+                  title="Peta lokasi PT Auto Aska Indonesia di Suryacipta City of Industry, Karawang"
+                  src="https://maps.google.com/maps?q=PT%20Auto%20Aska%20Indonesia%2C%20Suryacipta%20City%20of%20Industry%2C%20Jl.%20Surya%20Utama%20Kav.%201-44%2C%20Karawang&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+                <a
+                  className="contact__map-link"
+                  href="https://www.google.com/maps/search/?api=1&query=PT+Auto+Aska+Indonesia+Suryacipta+City+of+Industry+Karawang"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Buka di Google Maps</span>
+                  <Arrow />
                 </a>
               </div>
             </div>
+
             <div className="contact__aside">
-              <figure className="contact__media">
-                <img
-                  src={contactFactory}
-                  alt="Gedung pabrik PT Auto Aska Indonesia di Suryacipta City of Industry"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-              <address className="contact__address">
-                <span className="contact__label">Alamat pabrik</span>
-                Suryacipta City of Industry
-                <br />
-                Jl. Surya Utama Kav. 1-44, Desa Kutanegara
-                <br />
-                Kec. Ciampel, Karawang 41363, Jawa Barat
-                <br />
-                Telp: 0267-863-7771
-                <br />
-                Fax: 0267-868-7770
-              </address>
+              <div className="logo-tilt-stage">
+                <div className="logo-tilt" ref={logoCardRef}>
+                  <div className="logo-tilt__wrap">
+                    <img
+                      className="logo-tilt__img"
+                      src={askaLogo}
+                      alt="Logo PT Auto Aska Indonesia"
+                      width="250"
+                      height="256"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div
+                      className="logo-tilt__sheen"
+                      aria-hidden="true"
+                      style={{
+                        WebkitMaskImage: `url(${askaLogo})`,
+                        maskImage: `url(${askaLogo})`,
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </Section>
